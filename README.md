@@ -5,8 +5,8 @@
 A service that assigns HR policies (pay schedules, time off, benefits, app access, trainings and more) to employees based on rules. It answers *"what applies to this person on this date, and why?"* and keeps assignments correct as employees, groups and rules change.
 
 - **Design (HLD, LLD, diagrams, admin experience, tradeoffs):** [docs/DESIGN.md](docs/DESIGN.md)
-- **Demo video:** _link to be added_
-- **Development recording:** _link to be added_
+- **Demo video (6 min, the admin UI walkthrough):** [Google Drive](https://drive.google.com/file/d/1kCm4m_Z9xPR-MJWsCDXGjQDNch3a7xFE/view?usp=share_link)
+- **Development recording (57 min, idle stretches cut):** [Google Drive](https://drive.google.com/file/d/1HQulVil_83qXXsMww21ObwHLTN5mWVqn/view?usp=share_link)
 
 ## Run it
 
