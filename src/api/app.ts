@@ -3,7 +3,7 @@ import { HTTPException } from 'hono/http-exception';
 import type { Db } from '../db/db.ts';
 import {
   ValidationError, assigneesOfPolicy, assignmentsForEmployee, getEmployeeHistory, getRule, listAudit, listPolicyTypes,
-  listRules, loadCatalog, loadSnapshots, validateRule, type NewEmployee, type RuleInput,
+  listGroups, listRules, loadCatalog, loadSnapshots, validateRule, type NewEmployee, type RuleInput,
 } from '../db/repo.ts';
 import { isIsoDate } from '../engine/dates.ts';
 import { diffResolutions } from '../engine/diff.ts';
@@ -111,6 +111,9 @@ export function createApp(db: Db, opts: AppOptions = {}) {
   app.notFound((c) => c.json({ error: 'not_found' }, 404));
 
   app.get('/health', (c) => c.json({ ok: true }));
+  /** The server's notion of today, so the UI follows the injectable clock. */
+  app.get('/meta', (c) => c.json({ today: today() }));
+  app.get('/groups', (c) => c.json(listGroups(db)));
 
   // ---------------------------------------------------------- catalog
   app.get('/policy-types', (c) => c.json(listPolicyTypes(db)));

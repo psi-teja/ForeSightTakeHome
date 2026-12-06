@@ -19,11 +19,26 @@ npm start            # creates data/app.db with sample data, serves http://local
 
 Port 3000 taken? Use `PORT=3001 npm start` (and that port in the commands below).
 
+## Admin UI
+
+Open **http://localhost:3000/** once the server is running. It's for HR admins, not engineers: everything is in plain language and every assignment has a **Why?** panel. The **Start here** page is a guided tour (it doubles as the demo script):
+
+| Screen | What it shows |
+|---|---|
+| Start here | The three ideas (rules decide, strongest rule wins, everything is dated) and 8 one-click scenarios |
+| People → profile | One person's policies on any date, why each applies and what it beat, a timeline of key dates, "what changed on this date", and **Change details** with an impact preview before saving |
+| New hire | A form with a live panel of the policies the person will get, before anything is saved |
+| Rules | Rules as sentences, in the order they win; edit with a condition builder, **Preview impact** (who gains or loses what), then save |
+| Coverage | Who has each policy on a date, and who is missing a required one |
+| Activity | The audit log in words: who changed what, and the automatic updates it caused |
+
+No build step: plain ES modules in [public/](public/), served by the same Hono server.
+
 | Command | What it does |
 |---|---|
 | `npm start` | Start the server. Creates and fills the database if it's missing |
 | `npm run start:fresh` | Reset the sample data, then start |
-| `npm test` | 48 tests: engine, API, reconciliation |
+| `npm test` | 56 tests: engine, API, reconciliation, UI wording |
 | `npm run typecheck` | `tsc --noEmit` |
 
 ## Demo walkthrough
@@ -90,6 +105,8 @@ src/
   db/          schema.sql, repo.ts (all SQL), seed.ts
   services/    reconcile.ts (affected set + resolve + apply), commands.ts (one transaction per change)
   api/         Hono routes (no business logic) and HTTP tests
+  ui/          tests for the UI's plain-language layer
+public/        admin UI: index.html + assets/ (format.js is pure and unit-tested; views/ has one file per screen)
   server.ts    entry point: open DB, seed if new, catch-up reconcile, serve
 ```
 

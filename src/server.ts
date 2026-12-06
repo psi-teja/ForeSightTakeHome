@@ -1,6 +1,8 @@
 import { serve } from '@hono/node-server';
+import { serveStatic } from '@hono/node-server/serve-static';
 import { mkdirSync, rmSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createApp, utcToday } from './api/app.ts';
 import { openDb } from './db/db.ts';
 import { seed } from './db/seed.ts';
@@ -22,10 +24,19 @@ if (created) seed(db);
 // this is the daily job; POST /reconcile is its entry point.
 const caughtUp = reconcile(db, null, utcToday(), { actor: 'system:startup', reason: 'catch-up reconcile on boot' });
 
-const server = serve({ fetch: createApp(db).fetch, port }, () => {
+// The admin UI: static files, no build step. serveStatic resolves paths
+// relative to the working directory, so compute ours from this file.
+const publicDir = relative(process.cwd(), fileURLToPath(new URL('../public', import.meta.url))) || '.';
+const app = createApp(db);
+app.use('/assets/*', serveStatic({ root: publicDir }));
+app.get('/', serveStatic({ path: `${publicDir}/index.html` }));
+app.get('/favicon.ico', (c) => c.body(null, 204)); // the page sets an inline SVG icon
+
+const server = serve({ fetch: app.fetch, port }, () => {
   console.log(`${created ? 'Created and seeded' : 'Using existing'} database at ${dbPath}`);
   console.log(`Reconciled ${caughtUp.employeesChecked} employees as of ${caughtUp.asOf}: ${caughtUp.changes.length} assignment changes`);
-  console.log(`Listening on http://localhost:${port}`);
+  console.log(`Admin UI:  http://localhost:${port}/`);
+  console.log(`API:       http://localhost:${port}/employees`);
   console.log(`Try: curl 'http://localhost:${port}/employees/e_bob/policies?date=2026-12-20'`);
 });
 server.on('error', (err: NodeJS.ErrnoException) => {

@@ -42,6 +42,8 @@ export interface Skipped {
   policyId: string;
   reason: 'conditions_not_met' | 'not_effective';
   because: string;
+  /** conditions_not_met only: the evaluation, so "why not" can show each failed check. */
+  trace?: Trace;
 }
 
 export interface TypeResolution {
@@ -122,7 +124,7 @@ export function resolve(emp: EmployeeSnapshot, catalog: Catalog, date: string): 
     if (!trace.passed) {
       push(skipped, policy.policyTypeId, {
         ruleId: rule.id, ruleName: rule.name, policyId: rule.policyId, reason: 'conditions_not_met',
-        because: describe(trace),
+        because: describe(trace), trace,
       });
       continue;
     }

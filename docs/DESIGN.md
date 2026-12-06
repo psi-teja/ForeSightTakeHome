@@ -161,12 +161,13 @@ Dates are stored as `YYYY-MM-DD` text, which sorts correctly as a string and avo
 
 ## 6. Admin experience
 
-These screens are designed but not built. Each one maps to an endpoint that already exists.
+A working version is in `public/` (open `/` on the running server). Each screen calls the endpoints above, and all explanation text comes from the engine's own traces, so the UI can't disagree with what the engine decided.
 
 - **First-time setup.** The admin starts from templates such as "US bi-weekly / global monthly pay" or "PTO by tenure", then edits them.
-  - Rules read as sentences: *"Employees where **State** is **California** and **Tenure** is at least **2 years** get **Senior PTO**."*
-  - Priority is shown as a drag-to-reorder list for each policy type, never as raw numbers. The UI stores them in steps of 10.
+  - Rules read as sentences: *"Who: State is California and Worked here 2+ years. Gets: Senior PTO."* A condition builder edits them without JSON.
+  - Each policy type lists its rules in the order they win, numbered. *Built:* editing priority as a number with the other rules' values shown beside it. *Next:* drag-to-reorder.
 - **Coverage screen.** For each policy type, it shows who gets what and highlights **gaps**, such as "3 employees have no holiday calendar".
+- **Timeline.** Each profile has a date picker and chips for the dates that matter to that person (start, moves, group changes, the anniversaries the rules use, rules starting or ending), plus a "what changed on this date" banner.
 - **Onboarding.** As the hire form is filled in, a side panel lists the policies the person will get and why, using `POST /preview` with `newHire`. Saving creates the employee and assigns the policies.
 - **Changing an attribute.** Before saving, a confirmation shows the effective date and the changes, e.g. *"+ CA sick leave, + CA meal break, − Standard sick leave (replaced by CA sick leave)"*.
 - **Editing a rule.** The admin sees *"This change affects 2 people"* with the list before saving (`/rules/:id/impact`).
@@ -185,4 +186,4 @@ These screens are designed but not built. Each one maps to an endpoint that alre
   - **Reconciling:** commands write source data plus an outbox entry. Workers reconcile affected employees in batches. Changes go out as events (*assigned* / *unassigned*) to payroll and IT, instead of being read by polling.
   - **Cost:** resolve is O(rules) per employee. 10k employees × 500 rules is about 5M condition checks for a full nightly run, which takes seconds and splits easily across employees.
 - **Precise scheduling (future work).** Each employee's next change date (next tenure milestone, the next rule or attribute change) could be computed and queued, instead of a daily full run.
-- **Not built:** authentication and permissions, multiple companies, approval workflows for rule changes, a way to exclude a specific person from a `many` policy, and a frontend.
+- **Not built:** authentication and permissions, multiple companies, approval workflows for rule changes, and a way to exclude a specific person from a `many` policy. The UI saves an attribute change and its group changes as separate calls, each in its own transaction; one combined endpoint would make them all-or-nothing.

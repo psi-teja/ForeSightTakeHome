@@ -220,6 +220,10 @@ export function applyAttributeChange(
 
 // ----------------------------------------------------------------- groups
 
+export function listGroups(db: Db) {
+  return db.prepare('SELECT id, name FROM employee_group ORDER BY name').all().map((g) => ({ id: g.id as string, name: g.name as string }));
+}
+
 export function addMembership(db: Db, groupId: string, employeeId: string, effectiveFrom: string, actor: string): void {
   if (!isIsoDate(effectiveFrom)) throw new ValidationError(['effectiveFrom: YYYY-MM-DD required']);
   if (!db.prepare('SELECT 1 FROM employee_group WHERE id = ?').get(groupId)) throw new ValidationError([`groupId: unknown group '${groupId}'`]);
