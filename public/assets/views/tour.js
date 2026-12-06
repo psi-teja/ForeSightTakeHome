@@ -11,12 +11,12 @@ const IDEAS = [
 ];
 
 const scenarios = () => [
-  ['Why is Farid paid monthly?', 'US employees are paid bi-weekly, but Farid is a contractor with a manual override.', `#/people/e_farid?date=${store.today}&open=pay_schedule`],
-  ['Bob moves to California', 'See what changed on the day he moved: new sick leave and a meal-break policy, each with its reason.', '#/people/e_bob?date=2026-03-01'],
-  ['A work anniversary', 'On Bob’s 2-year anniversary he moves to Senior PTO automatically. Nobody has to remember.', '#/people/e_bob?date=2026-12-20&open=time_off_vacation'],
+  ['Why is Farhan paid monthly?', 'US employees are paid bi-weekly, but Farhan is a contractor with a manual override.', `#/people/e_farhan?date=${store.today}&open=pay_schedule`],
+  ['Arjun moves to California', 'See what changed on the day of the move: new sick leave and a meal-break policy, each with its reason.', '#/people/e_arjun?date=2026-03-01'],
+  ['A work anniversary', 'On Arjun’s 2-year anniversary, Senior PTO starts automatically. Nobody has to remember.', '#/people/e_arjun?date=2026-12-20&open=time_off_vacation'],
   ['Add a new hire', 'Fill in the form and watch their policies appear before you save.', '#/hire?sample=1'],
   ['Change a rule safely', 'Raise the Senior PTO threshold and see exactly who would be affected before saving.', '#/rules?edit=pto_2y'],
-  ['Move someone, preview first', 'Change Dana’s location and see what she would gain and lose, with reasons.', '#/people/e_dana?edit=1'],
+  ['Move someone, preview first', 'Change Divya’s location and see what would be gained and lost, with reasons.', '#/people/e_divya?edit=1'],
   ['Spot gaps', 'Check that everyone has every required policy.', '#/coverage'],
   ['Who changed what', 'Every change and its effect, in plain words.', '#/activity'],
 ];

@@ -3,3 +3,6 @@ data/
 
 # Take-home brief (not ours to publish)
 *.pdf
+
+# Screen recordings (too large for git; hosted externally)
+dev_recording/

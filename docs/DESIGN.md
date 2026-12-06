@@ -60,10 +60,10 @@ sequenceDiagram
   A->>API: POST /preview {employeeId, changes:{state:"CA"}}
   API->>E: resolve(before), resolve(after), diff
   API-->>A: +CA sick leave, +CA meal break, −standard sick leave (with reasons)
-  A->>API: POST /employees/e_dana/changes {effectiveFrom, attributes:{state:"CA"}}
+  A->>API: POST /employees/e_divya/changes {effectiveFrom, attributes:{state:"CA"}}
   API->>C: changeAttributes
   C->>R: close current version, open new one, audit(employee)
-  C->>Rec: reconcile([e_dana] + old/new manager if manager_id changed)
+  C->>Rec: reconcile([e_divya] + old/new manager if manager_id changed)
   Rec->>E: resolve(snapshot, catalog, today)
   Rec->>R: insert/delete materialized rows, audit(assignment) per change
   C-->>API: commit (or roll back everything)

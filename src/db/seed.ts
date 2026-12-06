@@ -2,17 +2,17 @@ import type { Condition } from '../engine/types.ts';
 import { tx, type Db } from './db.ts';
 
 // Sample company. Each employee exists to demonstrate something:
-//   alice  exec, 7y tenure            -> exec PTO wins over senior PTO; 6% 401k
-//   bob    NY -> CA on 2026-03-01      -> CA sick + CA meal break appear; hits
-//          2y tenure on 2026-12-20        senior PTO; temp it-admins group mid-2026
-//   chitra India                       -> global monthly pay, IN holidays, no 401k
-//   dana   5y on 2026-09-15            -> 401k match 4% -> 6%; manager of erin
-//          (from 2025-07-01)              -> manager training
-//   erin   hourly, Support -> Sales    -> shift policy; Slack->Salesforce access;
-//          and new manager 2025-07-01     grace stops being a manager that day
-//   farid  contractor                  -> manual override: monthly pay
-//   grace  IT, it-admins group         -> admin console + security training
-//   hiro   UK                          -> GB holidays, global monthly pay
+//   ananya  exec, 7y tenure            -> exec PTO wins over senior PTO; 6% 401k
+//   arjun   NY -> CA on 2026-03-01      -> CA sick + CA meal break appear; hits
+//           2y tenure on 2026-12-20        senior PTO; temp it-admins group mid-2026
+//   chitra  India                       -> global monthly pay, IN holidays, no 401k
+//   divya   5y on 2026-09-15            -> 401k match 4% -> 6%; manager of rohan
+//           (from 2025-07-01)              -> manager training
+//   rohan   hourly, Support -> Sales    -> shift policy; Slack->Salesforce access;
+//           and new manager 2025-07-01     gauri stops being a manager that day
+//   farhan  contractor                  -> manual override: monthly pay
+//   gauri   IT, it-admins group         -> admin console + security training
+//   harish  UK                          -> GB holidays, global monthly pay
 
 const policyTypes = [
   ['pay_schedule', 'Pay schedule', 'one', 1],
@@ -60,7 +60,7 @@ const usW2 = [eq('country', 'US'), eq('employment_type', 'W2')];
 const rules: [string, string, string, Condition, number, string | null, string, string | null][] = [
   ['pay_global_monthly', 'pay_monthly', 'Everyone: monthly pay', all(), 0, null, '2019-01-01', null],
   ['pay_us_biweekly', 'pay_biweekly', 'US employees: bi-weekly pay', eq('country', 'US'), 10, null, '2019-01-01', null],
-  ['pay_override_farid', 'pay_monthly', 'Farid (contractor): always monthly', all(), 0, 'e_farid', '2025-02-01', null],
+  ['pay_override_farhan', 'pay_monthly', 'Farhan (contractor): always monthly', all(), 0, 'e_farhan', '2025-02-01', null],
 
   ['hol_us_rule', 'hol_us', 'US-based: US holidays', eq('country', 'US'), 0, null, '2019-01-01', null],
   ['hol_in_rule', 'hol_in', 'India-based: India holidays', eq('country', 'IN'), 0, null, '2019-01-01', null],
@@ -97,38 +97,38 @@ const rules: [string, string, string, Condition, number, string | null, string, 
 const base = { country: 'US', employment_type: 'W2', pay_basis: 'salaried', level: 'ic' };
 
 const employees: { id: string; name: string; hireDate: string; versions: [string, string | null, object][] }[] = [
-  { id: 'e_alice', name: 'Alice Chen', hireDate: '2019-02-01', versions: [
+  { id: 'e_ananya', name: 'Ananya Iyer', hireDate: '2019-02-01', versions: [
     ['2019-02-01', null, { ...base, department: 'Engineering', title: 'CTO', level: 'exec', state: 'CA' }],
   ] },
-  { id: 'e_bob', name: 'Bob Martinez', hireDate: '2024-12-20', versions: [
-    ['2024-12-20', '2026-03-01', { ...base, department: 'Engineering', title: 'Software Engineer', state: 'NY', manager_id: 'e_alice' }],
-    ['2026-03-01', null, { ...base, department: 'Engineering', title: 'Software Engineer', state: 'CA', manager_id: 'e_alice' }],
+  { id: 'e_arjun', name: 'Arjun Mehta', hireDate: '2024-12-20', versions: [
+    ['2024-12-20', '2026-03-01', { ...base, department: 'Engineering', title: 'Software Engineer', state: 'NY', manager_id: 'e_ananya' }],
+    ['2026-03-01', null, { ...base, department: 'Engineering', title: 'Software Engineer', state: 'CA', manager_id: 'e_ananya' }],
   ] },
   { id: 'e_chitra', name: 'Chitra Rao', hireDate: '2022-06-01', versions: [
-    ['2022-06-01', null, { ...base, country: 'IN', state: 'KA', employment_type: 'employee', department: 'Engineering', title: 'Senior Engineer', manager_id: 'e_alice' }],
+    ['2022-06-01', null, { ...base, country: 'IN', state: 'KA', employment_type: 'employee', department: 'Engineering', title: 'Senior Engineer', manager_id: 'e_ananya' }],
   ] },
-  { id: 'e_dana', name: 'Dana Okafor', hireDate: '2021-09-15', versions: [
-    ['2021-09-15', null, { ...base, department: 'Sales', title: 'Sales Manager', level: 'manager', state: 'NY', manager_id: 'e_alice' }],
+  { id: 'e_divya', name: 'Divya Nair', hireDate: '2021-09-15', versions: [
+    ['2021-09-15', null, { ...base, department: 'Sales', title: 'Sales Manager', level: 'manager', state: 'NY', manager_id: 'e_ananya' }],
   ] },
-  { id: 'e_erin', name: 'Erin Walsh', hireDate: '2023-05-01', versions: [
-    ['2023-05-01', '2025-07-01', { ...base, pay_basis: 'hourly', department: 'Support', title: 'Support Specialist', state: 'TX', manager_id: 'e_grace' }],
-    ['2025-07-01', null, { ...base, pay_basis: 'hourly', department: 'Sales', title: 'Sales Associate', state: 'TX', manager_id: 'e_dana' }],
+  { id: 'e_rohan', name: 'Rohan Verma', hireDate: '2023-05-01', versions: [
+    ['2023-05-01', '2025-07-01', { ...base, pay_basis: 'hourly', department: 'Support', title: 'Support Specialist', state: 'TX', manager_id: 'e_gauri' }],
+    ['2025-07-01', null, { ...base, pay_basis: 'hourly', department: 'Sales', title: 'Sales Associate', state: 'TX', manager_id: 'e_divya' }],
   ] },
-  { id: 'e_farid', name: 'Farid Haddad', hireDate: '2025-02-01', versions: [
-    ['2025-02-01', null, { ...base, employment_type: 'contractor', pay_basis: 'hourly', department: 'Engineering', title: 'Contract Engineer', state: 'CA', manager_id: 'e_alice' }],
+  { id: 'e_farhan', name: 'Farhan Qureshi', hireDate: '2025-02-01', versions: [
+    ['2025-02-01', null, { ...base, employment_type: 'contractor', pay_basis: 'hourly', department: 'Engineering', title: 'Contract Engineer', state: 'CA', manager_id: 'e_ananya' }],
   ] },
-  { id: 'e_grace', name: 'Grace Kim', hireDate: '2023-01-10', versions: [
-    ['2023-01-10', null, { ...base, department: 'IT', title: 'IT Lead', state: 'CA', manager_id: 'e_alice' }],
+  { id: 'e_gauri', name: 'Gauri Joshi', hireDate: '2023-01-10', versions: [
+    ['2023-01-10', null, { ...base, department: 'IT', title: 'IT Lead', state: 'CA', manager_id: 'e_ananya' }],
   ] },
-  { id: 'e_hiro', name: 'Hiro Tanaka', hireDate: '2020-04-01', versions: [
-    ['2020-04-01', null, { ...base, country: 'GB', employment_type: 'employee', department: 'Engineering', title: 'Staff Engineer', manager_id: 'e_alice' }],
+  { id: 'e_harish', name: 'Harish Reddy', hireDate: '2020-04-01', versions: [
+    ['2020-04-01', null, { ...base, country: 'GB', employment_type: 'employee', department: 'Engineering', title: 'Staff Engineer', manager_id: 'e_ananya' }],
   ] },
 ];
 
 const groups = [['it_admins', 'IT admins']] as const;
 const memberships: [string, string, string, string | null][] = [
-  ['it_admins', 'e_grace', '2023-01-10', null],
-  ['it_admins', 'e_bob', '2026-06-01', '2026-09-01'], // temporary on-call admin
+  ['it_admins', 'e_gauri', '2023-01-10', null],
+  ['it_admins', 'e_arjun', '2026-06-01', '2026-09-01'], // temporary on-call admin
 ];
 
 export function seed(db: Db): void {

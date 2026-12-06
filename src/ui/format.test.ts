@@ -11,7 +11,7 @@ import type { Catalog, EmployeeSnapshot } from '../engine/types.ts';
 // in the engine's shapes breaks a test instead of silently showing wrong
 // text on screen.
 
-const names: Record<string, string> = { e_alice: 'Alice Chen', e_bob: 'Bob Martinez' };
+const names: Record<string, string> = { e_ananya: 'Ananya Iyer', e_arjun: 'Arjun Mehta' };
 const catalog: Catalog = {
   policyTypes: [{ id: 'sick', name: 'Sick leave', cardinality: 'one', required: true }],
   policies: [
@@ -29,8 +29,8 @@ const ctx = {
   policyName: (id: string) => catalog.policies.find((p) => p.id === id)?.name ?? id,
   ruleById: (id: string) => catalog.rules.find((r) => r.id === id),
 };
-const bob = (state: string): EmployeeSnapshot => ({
-  id: 'e_bob', name: 'Bob', hireDate: '2024-12-20', attributes: { country: 'US', state }, groups: [], directReportCount: 0,
+const arjun = (state: string): EmployeeSnapshot => ({
+  id: 'e_arjun', name: 'Arjun', hireDate: '2024-12-20', attributes: { country: 'US', state }, groups: [], directReportCount: 0,
 });
 
 test('predicates read as plain sentences', () => {
@@ -39,7 +39,7 @@ test('predicates read as plain sentences', () => {
   assert.equal(predicateText({ attr: 'groups', op: 'contains', value: 'it_admins' }, ctx), 'In the “IT admins” group');
   assert.equal(predicateText({ attr: 'is_manager', op: 'eq', value: true }, ctx), 'Manages people');
   assert.equal(predicateText({ attr: 'country', op: 'in', value: ['US', 'GB'] }, ctx), 'Country is United States or United Kingdom');
-  assert.equal(predicateText({ attr: 'manager_id', op: 'eq', value: 'e_alice' }, ctx), 'Manager is Alice Chen');
+  assert.equal(predicateText({ attr: 'manager_id', op: 'eq', value: 'e_ananya' }, ctx), 'Manager is Ananya Iyer');
 });
 
 test('nested conditions get parentheses only where needed', () => {
@@ -59,8 +59,8 @@ test('trace checks use the engine trace fields (expected/actual), not the rule s
 });
 
 test('change reasons for a relocation, from real resolutions', () => {
-  const before = resolve(bob('NY'), catalog, '2026-03-01');
-  const after = resolve(bob('CA'), catalog, '2026-03-01');
+  const before = resolve(arjun('NY'), catalog, '2026-03-01');
+  const after = resolve(arjun('CA'), catalog, '2026-03-01');
   const changes = diffAssigned(before, after);
   assert.deepEqual(changes.map((c: any) => `${c.change}:${c.policyId}`), ['added:sick_ca', 'removed:sick_standard']);
   assert.equal(changeReason(changes[0], before, after, ctx), 'because State / region is California');
@@ -86,10 +86,10 @@ test('rule dates read as last days, not exclusive ends', () => {
 });
 
 test('audit entries become sentences', () => {
-  const entry = { actor: 'admin:demo', entityType: 'employee', entityId: 'e_bob', action: 'update', before: { state: 'NY' }, after: { state: 'CA' }, reason: 'attributes changed effective 2026-03-01' };
-  assert.deepEqual(auditText(entry, ctx), { title: 'Admin (demo) updated Bob Martinez', details: ['State / region: New York → California', 'Effective 1 Mar 2026'] });
-  const auto = { actor: 'system:reconcile (triggered by admin:demo)', entityType: 'assignment', entityId: 'e_bob:sick_ca', action: 'assigned', before: null, after: {}, reason: "rule 'sick_ca_rule' updated" };
-  assert.deepEqual(auditText(auto, ctx), { title: 'Bob Martinez now gets California sick leave', details: ['Because the rule “California: CA sick leave” was updated'] });
+  const entry = { actor: 'admin:demo', entityType: 'employee', entityId: 'e_arjun', action: 'update', before: { state: 'NY' }, after: { state: 'CA' }, reason: 'attributes changed effective 2026-03-01' };
+  assert.deepEqual(auditText(entry, ctx), { title: 'Admin (demo) updated Arjun Mehta', details: ['State / region: New York → California', 'Effective 1 Mar 2026'] });
+  const auto = { actor: 'system:reconcile (triggered by admin:demo)', entityType: 'assignment', entityId: 'e_arjun:sick_ca', action: 'assigned', before: null, after: {}, reason: "rule 'sick_ca_rule' updated" };
+  assert.deepEqual(auditText(auto, ctx), { title: 'Arjun Mehta now gets California sick leave', details: ['Because the rule “California: CA sick leave” was updated'] });
 });
 
 test('policy types sort required singles first, then optional singles, then multiples', () => {

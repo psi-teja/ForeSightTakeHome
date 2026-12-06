@@ -37,7 +37,7 @@ const server = serve({ fetch: app.fetch, port }, () => {
   console.log(`Reconciled ${caughtUp.employeesChecked} employees as of ${caughtUp.asOf}: ${caughtUp.changes.length} assignment changes`);
   console.log(`Admin UI:  http://localhost:${port}/`);
   console.log(`API:       http://localhost:${port}/employees`);
-  console.log(`Try: curl 'http://localhost:${port}/employees/e_bob/policies?date=2026-12-20'`);
+  console.log(`Try: curl 'http://localhost:${port}/employees/e_arjun/policies?date=2026-12-20'`);
 });
 server.on('error', (err: NodeJS.ErrnoException) => {
   if (err.code !== 'EADDRINUSE') throw err;

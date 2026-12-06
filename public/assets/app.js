@@ -8,7 +8,7 @@ import { profileView } from './views/profile.js';
 import { rulesView } from './views/rules.js';
 import { tourView } from './views/tour.js';
 
-// Hash router: #/people/e_bob?date=2026-03-01. Each view gets
+// Hash router: #/people/e_arjun?date=2026-03-01. Each view gets
 // (main, pathSegments, params, go) and renders itself.
 
 const ROUTES = {

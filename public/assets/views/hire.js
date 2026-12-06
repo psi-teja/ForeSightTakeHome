@@ -8,8 +8,8 @@ import { debounce, h, mount, showError, toast } from '../ui.js';
 // admin sees exactly what the new hire will get before saving.
 
 const SAMPLE = {
-  name: 'Ivy Nguyen',
-  attributes: { country: 'US', state: 'CA', department: 'Support', title: 'Support Specialist', level: 'ic', employment_type: 'W2', pay_basis: 'hourly', manager_id: 'e_grace' },
+  name: 'Kavya Menon',
+  attributes: { country: 'US', state: 'CA', department: 'Support', title: 'Support Specialist', level: 'ic', employment_type: 'W2', pay_basis: 'hourly', manager_id: 'e_gauri' },
 };
 
 export function hireView(main, _segments, params, go) {

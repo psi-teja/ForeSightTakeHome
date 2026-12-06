@@ -81,7 +81,7 @@ CREATE TABLE employee (
 -- Full attribute snapshot per effective range (not one row per attribute).
 -- e.g. {"department":"Engineering","country":"US","state":"CA",
 --       "employment_type":"W2","pay_basis":"hourly","level":"exec",
---       "manager_id":"e_alice"}
+--       "manager_id":"e_ananya"}
 --
 -- manager_id is an ordinary attribute: an employee's manager is a fact
 -- about their employment, not something rules assign. Reporting changes are
@@ -140,7 +140,7 @@ CREATE INDEX idx_mat_policy ON materialized_assignment(policy_id);
 CREATE TABLE audit_log (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   at          TEXT NOT NULL DEFAULT (datetime('now')),
-  actor       TEXT NOT NULL,                 -- 'admin:alice', 'system:reconcile'
+  actor       TEXT NOT NULL,                 -- 'admin:ananya', 'system:reconcile'
   entity_type TEXT NOT NULL,                 -- rule | employee | group_membership | assignment
   entity_id   TEXT NOT NULL,
   action      TEXT NOT NULL,                 -- create | update | delete | assigned | unassigned
